@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist: verificar cassino antes de depositar via Pix</title>
+<meta name="description" content="Checklist de 10 pontos para verificar um cassino online antes de depositar via Pix: licença, termos de saque, limites e sinais de alerta.">
+<style>
+:root{--bg:#0d1310;--card:#151d18;--line:#243229;--ink:#eef4ee;--mut:#93a598;--acc:#d4b064;--ok:#5fbf7f;--warn:#d9a86b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:22px}
+.wrap{max-width:780px;margin:0 auto}
+h1{font:600 clamp(23px,3.4vw,32px)/1.2 Georgia,serif;margin:0 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mut);margin:0 0 20px;font-size:14.5px}
+.bar{background:#151d18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px;position:sticky;top:0;z-index:5}
+.bar b{font-size:19px}
+.prog{height:7px;background:#0a0f0c;border-radius:10px;overflow:hidden;margin-top:9px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin-bottom:14px}
+label{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+label:last-child{border-bottom:0}
+input[type=checkbox]{margin-top:4px;width:18px;height:18px;accent-color:#5fbf7f;flex-shrink:0}
+label strong{display:block;margin-bottom:2px}
+label span{color:var(--mut);font-size:13.5px;display:block}
+.res{background:#0a0f0c;border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.res b{font-size:17px;display:block;margin-bottom:4px}
+.res p{margin:0;color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+a{color:var(--acc)}
+button{padding:9px 15px;border-radius:7px;border:1px solid var(--line);background:#22301f;color:var(--ink);font-size:13.5px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Checklist antes de depositar via Pix</h1>
+  <p class="lede">Dez verificações que tomam 5 minutos e evitam a maior parte dos problemas de saque.</p>
+
+  <div class="bar">
+    <b><span id="done">0</span> de 10 verificados</b>
+    <div class="prog"><i id="bar"></i></div>
+  </div>
+
+  <div class="card" id="list"></div>
+
+  <div class="res" id="res"></div>
+
+  <footer>
+    Checklist educacional — não substitui a leitura dos termos do operador.
+    Guia completo: <a href="https://cassinoscompix.top/cassino/pagamentos/?utm_source=github&utm_medium=referral">depósito mínimo e saque via Pix</a>.
+  </footer>
+</div>
+<script>
+const ITEMS = [
+  ['Licença e razão social visíveis', 'O CNPJ e a empresa responsável devem estar no rodapé ou na seção "Sobre". Sem isso, não deposite.'],
+  ['Autorização no órgão regulador', 'Confira se o operador aparece na lista oficial de casas autorizadas para atuar no Brasil.'],
+  ['Regras de saque escritas', 'Procure o prazo de processamento, valor mínimo e documentos exigidos — antes do primeiro depósito.'],
+  ['Rollover declarado', 'O bônus deve dizer quantas vezes é preciso apostar. Bônus sem número de rollover escondido é armadilha.'],
+  ['Depósito e saque pela mesma via', 'O Pix deve servir para entrar e sair. Se o saque só sai por outra via, pergunte o porquê.'],
+  ['Sem taxa de liberação', 'Cobrança para "liberar saque" é o sinal mais clássico de problema.'],
+  ['Suporte em português com resposta', 'Envie uma pergunta simples antes de depositar e cronometre a resposta.'],
+  ['Catálogo de jogos verificável', 'Os slots devem ser de provedores conhecidos (Pragmatic, PG Soft, NetEnt). Jogos próprios? Desconfie.'],
+  ['Histórico de reclamações', 'Busque o nome da casa + "saque" e veja se as reclamações se repetem nos últimos meses.'],
+  ['Limite próprio definido', 'Antes de depositar, decidir quanto pode perder. É a única variável que você controla.'],
+];
+
+const list = document.getElementById('list');
+list.innerHTML = ITEMS.map(([t, d], i) =>
+  `<label><input type="checkbox" data-i="${i}"><div><strong>${t}</strong><span>${d}</span></div></label>`
+).join('');
+
+const boxes = [...list.querySelectorAll('input')];
+const res = document.getElementById('res');
+
+function update() {
+  const n = boxes.filter(b => b.checked).length;
+  document.getElementById('done').textContent = n;
+  document.getElementById('bar').style.width = (n / ITEMS.length * 100) + '%';
+  if (n === 0) res.innerHTML = '<b>Marque o que você já conferiu</b><p>O resultado aparece aqui conforme você avança.</p>';
+  else if (n <= 3) res.innerHTML = '<b style="color:#d96b6b">Ainda é pouco</b><p>Faltam verificações essenciais — principalmente as regras de saque.</p>';
+  else if (n <= 6) res.innerHTML = '<b style="color:var(--warn)">No caminho</b><p>Confira os pontos restantes antes de depositar. Os de saque são os mais importantes.</p>';
+  else if (n < 10) res.innerHTML = '<b style="color:var(--warn)">Quase lá</b><p>Falta pouco. Termine a lista para ter uma decisão informada.</p>';
+  else res.innerHTML = '<b style="color:var(--ok)">Checklist completo</b><p>A casa passou nos dez pontos. Ainda assim, comece com depósito pequeno e teste o saque primeiro.</p>';
+}
+boxes.forEach(b => b.addEventListener('change', update));
+update();
+</script>
+</body>
+</html>
